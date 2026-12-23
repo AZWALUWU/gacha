@@ -8,3 +8,5 @@ Satu gacha, satu karya, tiap hari. 36 topik × 3 jenis (Web App, Software, Tool)
 - HTML/CSS/JS murni, tanpa build step. Data tersimpan di browser.
 
 Tambah ide: edit `data.js`. Menambah topik aman jika ditaruh di **akhir** daftar.
+
+Alamat (setelah GitHub Pages aktif): https://azwaluwu.github.io/gacha/
