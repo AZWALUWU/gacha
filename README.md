@@ -1,12 +1,13 @@
 # GachaBuild 🎰
 
-Satu gacha, satu karya, tiap hari. 36 topik × 3 jenis (Web App, Software, Tool) = 108 ide.
+One spin, one build, every day. 36 topics × 3 types (web app, software, tool) = 108 ideas.
 
-- Mesin gacha dengan rarity (Common, Rare, Epic, Legendary), tanpa ide ganda
-- Paket konten otomatis: naskah video, caption, rencana build, kartu PNG 9:16
-- Jurnal Day 1..N, cadangkan/pulihkan JSON, mode rekam
-- HTML/CSS/JS murni, tanpa build step. Data tersimpan di browser.
+- Physics capsule machine with rarity pulls and a full-screen reveal
+- Script studio: 5 story angles, 10 hooks, 3 lengths, beat sheet with shots and on-screen text
+- Teleprompter, caption, titles, pinned comment, build plan, 9:16 cover
+- Build log, streak, collection, JSON backup, record mode
+- Plain HTML, CSS and JS. No build step. Data stays in your browser.
 
-Tambah ide: edit `data.js`. Menambah topik aman jika ditaruh di **akhir** daftar.
+Live: https://azwaluwu.github.io/gacha/
 
-Alamat (setelah GitHub Pages aktif): https://azwaluwu.github.io/gacha/
+Add ideas in `data.js`. Add new topics at the end so saved progress stays correct.

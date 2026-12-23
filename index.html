@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GachaBuild — satu gacha, satu karya, tiap hari</title>
-<meta name="description" content="Gacha ide build harian: Web App, Software, atau Tool. Lengkap dengan naskah konten.">
+<title>GachaBuild — one spin, one build, every day</title>
+<meta name="description" content="A gacha machine picks what you build today: web app, software, or tool. With video scripts and a teleprompter.">
 <meta property="og:title" content="GachaBuild">
-<meta property="og:description" content="Putar gacha, bangun karyanya, posting. Day 1 sampai seterusnya.">
+<meta property="og:description" content="Spin, build, film, post. 108 ideas, one per day.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎰</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -15,67 +15,102 @@
 <body>
 <header>
   <a class="logo" href="./">Gacha<b>Build</b></a>
-  <div class="head-actions">
-    <button id="sound" class="chip" aria-pressed="true">🔊 Suara</button>
-    <button id="rec" class="chip" aria-pressed="false">🎥 Mode rekam</button>
-  </div>
+  <nav>
+    <a href="#collection">Collection</a><a href="#playbook">Playbook</a>
+    <button id="sound" class="chip" aria-pressed="true">🔊 Sound</button>
+    <button id="rec" class="chip" aria-pressed="false">🎥 Record mode</button>
+  </nav>
 </header>
-
 <main>
-  <section class="stage">
-    <div class="intro">
+  <section class="hero">
+    <div>
       <p class="day">DAY <span id="dayNum">1</span></p>
-      <h1>Hari ini kita bikin apa?</h1>
-      <p class="sub">Putar mesinnya, pilih Web App, Software, atau Tool, lalu bangun dan posting.</p>
+      <h1>Let the machine pick what you build.</h1>
+      <p class="sub">Spin for a topic, choose web app, software, or tool, then film it with a ready-made script.</p>
+      <dl class="stats"><div><dt>Shipped</dt><dd id="sShipped">0</dd></div><div><dt>Streak</dt><dd id="sStreak">0</dd></div><div><dt>Ideas left</dt><dd id="pool">108</dd></div></dl>
     </div>
-
-    <div class="machine">
-      <div class="globe" id="globe" aria-hidden="true"></div>
+    <div class="machine" id="machine">
+      <div class="dome"><canvas id="balls" width="640" height="560" aria-hidden="true"></canvas></div>
       <div class="base">
-        <div class="window" aria-live="polite"><div id="reel">❔ Siap diputar</div></div>
-        <button id="roll" class="big">PUTAR GACHA</button>
-        <p class="hint">atau tekan spasi · <span id="pool"></span></p>
+        <div class="window" aria-live="polite"><div id="reel">INSERT COURAGE</div></div>
+        <div class="controls">
+          <div class="knob" id="knob" aria-hidden="true"></div>
+          <button id="roll" class="big">SPIN</button>
+        </div>
+        <p class="odds">Common 60 · Rare 28 · Epic 9 · Legendary 3</p>
       </div>
-      <div class="capsule" id="capsule" hidden><i></i><i></i></div>
-    </div>
-
-    <div class="result" id="result" hidden>
-      <span class="rarity" id="rarity"></span>
-      <h2 id="topic"></h2>
-      <div class="types" id="types" role="radiogroup" aria-label="Pilih yang mau dibuat"></div>
-      <button class="link" id="coin">🎲 Acak jenisnya juga</button>
-      <article id="idea" hidden></article>
     </div>
   </section>
 
-  <section class="kit" id="kit" hidden>
-    <h2>Paket konten</h2>
-    <div class="tabs" id="tabs"></div>
-    <pre id="script"></pre>
+  <section class="panel" id="result" hidden>
+    <span class="rarity" id="rarity"></span>
+    <h2 id="topic"></h2>
+    <div class="types" id="types" role="radiogroup" aria-label="What will you build?"></div>
+    <button class="link" id="coin">🎲 Let fate choose the type too</button>
+    <article id="idea" hidden></article>
+  </section>
+
+  <section class="panel" id="studio" hidden>
+    <h2>Script studio</h2>
+    <label class="lbl">Story angle</label><div class="pills" id="angles"></div>
+    <label class="lbl">Length</label><div class="pills" id="lengths"></div>
+    <label class="lbl" for="hook">Hook (film two or three and compare)</label><select id="hook"></select>
+    <p class="meta" id="meta"></p>
+    <ol id="beats"></ol>
     <div class="row">
-      <button class="btn" id="copy">Salin teks</button>
-      <button class="btn alt" id="card">Unduh kartu 9:16</button>
+      <button class="btn" id="prompter">▶ Teleprompter</button>
+      <button class="btn alt" id="copyScript">Copy script</button>
+      <button class="btn alt" id="card">Download 9:16 cover</button>
     </div>
+    <h3>Everything else you need to post</h3>
+    <div class="pills" id="tabs"></div>
+    <pre id="extra"></pre>
+    <button class="btn alt" id="copyExtra">Copy this</button>
   </section>
 
-  <section class="journal">
-    <div class="journal-head">
-      <h2>Perjalanan build</h2>
-      <p id="stats"></p>
-    </div>
-    <div class="bar"><i id="progress"></i></div>
+  <section class="panel" id="journal">
+    <h2>Build log</h2>
     <ol id="log"></ol>
     <div class="row">
-      <button class="btn alt" id="export">Cadangkan (JSON)</button>
-      <label class="btn alt">Pulihkan<input type="file" id="import" accept="application/json" hidden></label>
-      <button class="link danger" id="reset">Mulai dari nol</button>
+      <button class="btn alt" id="export">Back up (JSON)</button>
+      <label class="btn alt">Restore<input type="file" id="import" accept="application/json" hidden></label>
+      <button class="link danger" id="reset">Start over</button>
     </div>
-    <p class="note">Catatan tersimpan di browser ini saja. Cadangkan sesekali.</p>
+    <p class="note">Your progress lives in this browser only. Back it up now and then.</p>
+  </section>
+
+  <section class="panel" id="collection">
+    <h2>Collection</h2>
+    <p class="note">36 capsules. Three builds in each.</p>
+    <div id="grid"></div>
+  </section>
+
+  <section class="panel" id="playbook">
+    <h2>Short video playbook</h2>
+    <ul class="rules">
+      <li><b>Open fast.</b> Show the point in the first seconds: moving picture, spoken line, and text together.</li>
+      <li><b>Label the series.</b> Keep the day number in the same spot on every video.</li>
+      <li><b>Show, then explain.</b> Film the working screen. It beats describing it.</li>
+      <li><b>Keep it tight.</b> Start with 20–35 seconds. Go longer only when there is a real struggle to tell.</li>
+      <li><b>One ask.</b> A single question in the comments, then tease tomorrow.</li>
+      <li><b>Captions on, safe zone clear.</b> Keep text away from the edges and bottom buttons.</li>
+      <li><b>Stay truthful.</b> Fill the [brackets] with what really happened.</li>
+    </ul>
+    <p class="note">Based on <a href="https://ads.tiktok.com/business/library/Creative_Codes_ENG.pdf">TikTok Creative Codes</a> and <a href="https://ads.tiktok.com/business/library/7TopCreativeTips.pdf">TikTok creative tips</a> (written for ads), a <a href="https://tiktapdown.com/blog/how-to-structure-a-tiktok-series-the-complete-guide">series structure guide</a>, and a <a href="https://outlierkit.com/resources/youtube-script-template/">Shorts script template</a>. These are starting points, not guarantees: check your own retention graph.</p>
   </section>
 </main>
 
+<div id="reveal" hidden role="dialog" aria-modal="true" aria-label="Your pull">
+  <div class="rays"></div>
+  <div class="pull"><p id="pRarity"></p><div id="pEmoji"></div><h2 id="pName"></h2><button class="btn" id="claim">Claim it</button></div>
+</div>
+<div id="tele" hidden role="dialog" aria-modal="true" aria-label="Teleprompter">
+  <div class="teleBar"><button class="chip" id="tPlay">▶ Play</button><label>Speed <input type="range" id="tSpeed" min="15" max="140" value="55"></label><button class="chip" id="tClose">✕ Close</button></div>
+  <div id="tText"></div>
+</div>
 <div id="toast" role="status"></div>
 <script src="data.js"></script>
+<script src="script.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
