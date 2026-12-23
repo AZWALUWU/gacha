@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GachaBuild — satu gacha, satu karya, tiap hari</title>
+<meta name="description" content="Gacha ide build harian: Web App, Software, atau Tool. Lengkap dengan naskah konten.">
+<meta property="og:title" content="GachaBuild">
+<meta property="og:description" content="Putar gacha, bangun karyanya, posting. Day 1 sampai seterusnya.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎰</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="./">Gacha<b>Build</b></a>
+  <div class="head-actions">
+    <button id="sound" class="chip" aria-pressed="true">🔊 Suara</button>
+    <button id="rec" class="chip" aria-pressed="false">🎥 Mode rekam</button>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="intro">
+      <p class="day">DAY <span id="dayNum">1</span></p>
+      <h1>Hari ini kita bikin apa?</h1>
+      <p class="sub">Putar mesinnya, pilih Web App, Software, atau Tool, lalu bangun dan posting.</p>
+    </div>
+
+    <div class="machine">
+      <div class="globe" id="globe" aria-hidden="true"></div>
+      <div class="base">
+        <div class="window" aria-live="polite"><div id="reel">❔ Siap diputar</div></div>
+        <button id="roll" class="big">PUTAR GACHA</button>
+        <p class="hint">atau tekan spasi · <span id="pool"></span></p>
+      </div>
+      <div class="capsule" id="capsule" hidden><i></i><i></i></div>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <span class="rarity" id="rarity"></span>
+      <h2 id="topic"></h2>
+      <div class="types" id="types" role="radiogroup" aria-label="Pilih yang mau dibuat"></div>
+      <button class="link" id="coin">🎲 Acak jenisnya juga</button>
+      <article id="idea" hidden></article>
+    </div>
+  </section>
+
+  <section class="kit" id="kit" hidden>
+    <h2>Paket konten</h2>
+    <div class="tabs" id="tabs"></div>
+    <pre id="script"></pre>
+    <div class="row">
+      <button class="btn" id="copy">Salin teks</button>
+      <button class="btn alt" id="card">Unduh kartu 9:16</button>
+    </div>
+  </section>
+
+  <section class="journal">
+    <div class="journal-head">
+      <h2>Perjalanan build</h2>
+      <p id="stats"></p>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+    <ol id="log"></ol>
+    <div class="row">
+      <button class="btn alt" id="export">Cadangkan (JSON)</button>
+      <label class="btn alt">Pulihkan<input type="file" id="import" accept="application/json" hidden></label>
+      <button class="link danger" id="reset">Mulai dari nol</button>
+    </div>
+    <p class="note">Catatan tersimpan di browser ini saja. Cadangkan sesekali.</p>
+  </section>
+</main>
+
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
